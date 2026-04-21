@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Layout from '../components/Layout'
 import InputRow from '../components/InputRow'
 import SubmitButton from '../components/SubmitButton'
@@ -46,6 +46,23 @@ function VerifyCode() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [timeLeft, setTimeLeft] = useState(180) // 3 minutes
+
+  useEffect(() => {
+    if (timeLeft <= 0) return
+
+    const timer = setInterval(() => {
+      setTimeLeft(prev => prev - 1)
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [timeLeft])
+
+  const formatTime = (seconds) => {
+    const m = Math.floor(seconds / 60).toString().padStart(2, '0')
+    const s = (seconds % 60).toString().padStart(2, '0')
+    return `${m}:${s}`
+  }
 
   const validate = () => {
     if (!code) {
@@ -85,11 +102,6 @@ function VerifyCode() {
     }
   }
 
-  const handleResend = () => {
-    setError('')
-    // Resend code logic
-  }
-
   return (
     <Layout className="verify-content">
       <p className="verify-subtitle">
@@ -110,6 +122,18 @@ function VerifyCode() {
         />
         <SubmitButton label="Verify" disabled={loading} />
       </form>
+      
+      <div className="countdown-container">
+        {timeLeft > 0 ? (
+          <p className="countdown-text">
+            Time Remaining: <span className="countdown-timer">{formatTime(timeLeft)}</span>
+          </p>
+        ) : (
+          <button type="button" className="resend-link" onClick={() => setTimeLeft(180)}>
+            Resend OTP
+          </button>
+        )}
+      </div>
     </Layout>
   )
 }
