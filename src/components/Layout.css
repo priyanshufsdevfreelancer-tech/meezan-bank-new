@@ -1,0 +1,74 @@
+.mb-root {
+  background: var(--bg-base) url('/bank-bg.png') 50% / cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--overlay-gradient);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  max-width: var(--content-max-width);
+  padding: 2rem 1.25rem;
+}
+
+/* ===== Logo ===== */
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.logo-img {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid var(--logo-border);
+  object-fit: cover;
+  box-shadow: var(--logo-shadow);
+}
+
+/* ===== Footer Note ===== */
+.note-text {
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 1.1rem;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.note-label {
+  color: var(--note-red);
+  font-weight: 700;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 380px) {
+  .logo-img {
+    width: 100px;
+    height: 100px;
+  }
+
+  .logo-container {
+    margin-bottom: 1.8rem;
+  }
+
+  .content {
+    padding: 1.5rem 1rem;
+  }
+}

@@ -1,0 +1,25 @@
+.form-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.verify-content {
+  gap: 0;
+}
+
+.verify-subtitle {
+  color: var(--text-white);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.verify-code-input {
+  letter-spacing: 0.15em;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+

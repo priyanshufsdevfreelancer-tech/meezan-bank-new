@@ -1,0 +1,69 @@
+/* ===== CSS Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ===== Root Variables / Design Tokens ===== */
+:root {
+  --bg-base: #1a0d2e;
+  --overlay-gradient: linear-gradient(160deg, #0a0514b8, #1e0a32a6, #0a0514bf);
+  --btn-gradient: linear-gradient(135deg, #7c3f9e, #5a1a7a);
+  --btn-shadow: 0 4px 16px #6400a073;
+  --input-bg: #fffffff7;
+  --input-focus-border: #7c3f9e;
+  --balance-bg: #7c3f9e;
+  --text-white: #ffffff;
+  --text-muted: #ffffffd9;
+  --note-red: #ef4444;
+  --resend-link: #b57bee;
+  --resend-link-hover: #d4a5f5;
+  --error-border: #dc2626;
+  --error-text: #ff5f5f;
+  --logo-border: #ffffff26;
+  --logo-shadow: 0 4px 24px #64009666;
+  --icon-purple: #7c3f9e;
+  --content-max-width: 400px;
+  --font-primary: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* ===== Base Styles ===== */
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
