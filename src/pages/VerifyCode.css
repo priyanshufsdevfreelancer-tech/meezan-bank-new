@@ -23,3 +23,36 @@
   font-weight: 600;
 }
 
+.countdown-container {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.countdown-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.9rem;
+}
+
+.countdown-timer {
+  color: #ff3b30;
+  font-weight: 700;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  margin-left: 4px;
+}
+
+.resend-link {
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+.resend-link:hover {
+  color: #e0e0e0;
+}
+
